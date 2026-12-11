@@ -1,0 +1,17 @@
+# Dependabot (CP-4430/CP-4431): proposes dependency and base-image updates as pull requests. A new release waits
+# 7 days first (cooldown), so a compromised or broken release has time to be caught upstream. One grouped PR per
+# ecosystem per week.
+version: 2
+updates:
+  # CP-4430/CP-4431: nuget updates, weekly, one grouped PR, new releases wait 7 days.
+  - package-ecosystem: nuget
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      nuget:
+        patterns:
+          - "*"
